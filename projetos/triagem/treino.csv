@@ -1,0 +1,25 @@
+categoria,texto
+acesso,Esqueci a senha da minha conta
+acesso,Meu login está bloqueado
+acesso,Não consigo entrar no sistema
+acesso,Como alterar minha senha
+acesso,O código de acesso expirou
+acesso,Quero recuperar o acesso à conta
+acesso,A tela de login pede autenticação
+acesso,Erro de senha ao entrar
+pagamento,Meu cartão foi recusado
+pagamento,Recebi uma cobrança duplicada
+pagamento,Preciso da segunda via do boleto
+pagamento,O pagamento por Pix não apareceu
+pagamento,Quero o estorno da compra
+pagamento,Minha fatura veio com valor errado
+pagamento,Como pagar com cartão
+pagamento,A cobrança do pedido veio em dobro
+entrega,Meu pedido ainda não chegou
+entrega,Como rastrear a entrega
+entrega,Quero mudar o endereço de entrega
+entrega,O pacote chegou danificado
+entrega,Qual é o prazo de envio
+entrega,O código de rastreio não funciona
+entrega,A transportadora atrasou meu pedido
+entrega,Meu pacote está em trânsito
