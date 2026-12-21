@@ -32,6 +32,8 @@ Os [12 chamados de teste](projetos/triagem/teste.csv) são separados do treino. 
 
 “Meu usuário sumiu” foi para revisão humana. Já “Preciso alterar o endereço” foi para acesso. No treino, “alterar” só aparece junto de “senha”. O modelo conta palavras isoladas e perde o contexto. A amostra é pequena e fictícia, então o resultado serve para estudar o algoritmo e não estima o desempenho em atendimento real.
 
+[Experimento 01 · Vale a pena remover palavras comuns?](estudos/01-palavras-comuns.md) — comparação reproduzível entre duas versões do modelo.
+
 **Próximo experimento** — comparar o modelo atual com uma versão que considera pares de palavras. Separar novas frases de validação para escolher a versão e reservar exemplos inéditos para a avaliação final.
 
 ## Ideias para os próximos projetos
