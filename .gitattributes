@@ -1,0 +1,3 @@
+# A automação local de publicação é independente da aplicação Rota.
+automacao/publicar.py -linguist-detectable
+tests/test_publicacao.py -linguist-detectable
