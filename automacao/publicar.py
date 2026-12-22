@@ -1,4 +1,4 @@
-"""Publicação diária do portfólio. Execute na raiz do repositório."""
+"""Publicação diária do Rota. Execute na raiz do repositório."""
 import os
 import re
 import subprocess
@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-DESTINO = "https://github.com/joaovitormelo7/portfolio-ia.git"
+DESTINO = "https://github.com/joaovitormelo7/rota-triagem.git"
 EXTENSOES = {".md", ".py", ".js", ".jsx", ".ts", ".tsx", ".css", ".html"}
 DADOS = {"projetos/triagem/treino.csv", "projetos/triagem/teste.csv"}
 SIGILO = re.compile(
@@ -73,7 +73,7 @@ raise SystemExit(not unittest.TextTestRunner().run(suite).wasSuccessful())
 
 def publicar():
     inicio = verificar_estado()
-    pendente = Path(git("rev-parse", "--git-path", "portfolio-pendente"))
+    pendente = Path(git("rev-parse", "--git-path", "rota-triagem-pendente"))
     remoto = git("rev-parse", "origin/main")
     if inicio != remoto:
         if not pendente.exists() or pendente.read_text() != inicio:

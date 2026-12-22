@@ -1,5 +1,5 @@
 [Unit]
-Description=Publicar avanços no portfólio de IA às 21h
+Description=Publicar avanços no Rota às 21h
 
 [Timer]
 OnCalendar=*-*-* 21:00:00
