@@ -22,7 +22,7 @@ def git(*args, env=None):
 
 def permitido(nome):
     caminho = Path(nome)
-    if any(p.startswith(".") or p in {"dados_privados", "node_modules", "venv"}
+    if any(p.startswith(".") or p in {"dados_privados", "node_modules", "venv", "dist", "build"}
            for p in caminho.parts):
         return False
     return (nome == "README.md" or nome in DADOS or
@@ -53,6 +53,15 @@ def verificar_estado():
 
 
 def testar(copia):
+    # Use as dependências instaladas localmente, sem baixar pacotes a cada publicação.
+    for arquivo in ("package.json", "package-lock.json", "tsconfig.json", "vite.config.ts"):
+        if Path(arquivo).read_bytes() != (copia / arquivo).read_bytes():
+            raise SystemExit("Revise e publique manualmente as mudanças de configuração.")
+    dependencias = Path.cwd() / "node_modules"
+    if not dependencias.is_dir():
+        raise SystemExit("Execute npm ci na raiz do projeto antes da publicação.")
+    (copia / "node_modules").symlink_to(dependencias, target_is_directory=True)
+    subprocess.run(["node", "--run", "check"], cwd=copia, check=True)
     comando = """import unittest
 suite = unittest.defaultTestLoader.discover('tests')
 if not suite.countTestCases():

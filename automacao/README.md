@@ -2,7 +2,9 @@
 
 Um timer de usuário do systemd executa a rotina às 21h no horário local desta máquina. Se a sessão estiver desligada, o timer persistente tenta recuperar a execução perdida quando for reativado. O envio precisa de internet e das credenciais locais do GitHub. Clonar o repositório por si só não ativa a rotina.
 
-A rotina opera na branch `main` de `joaovitormelo7/portfolio-ia`. Ela seleciona arquivos novos ou modificados, executa os testes Python em uma cópia temporária e só então cria o commit e faz o push. Se o push falhar, tenta reenviar o mesmo commit na próxima execução. Sem mudanças elegíveis nem envio pendente, a rotina encerra sem criar um commit.
+A rotina opera na branch `main` de `joaovitormelo7/portfolio-ia`. Ela seleciona arquivos novos ou modificados, executa os testes de TypeScript, a verificação de tipos, a compilação do React e os testes Python da rotina em uma cópia temporária e só então cria o commit e faz o push. Se o push falhar, tenta reenviar o mesmo commit na próxima execução. Sem mudanças elegíveis nem envio pendente, a rotina encerra sem criar um commit.
+
+Execute `npm ci` após clonar o projeto ou atualizar as dependências. A rotina reutiliza `node_modules` e precisa do Node.js 22.18+ no PATH do serviço. Mudanças em `package.json`, `package-lock.json`, `tsconfig.json` ou `vite.config.ts` exigem revisão e publicação manual. A pasta `docs/` também fica fora do envio automático.
 
 ## O que entra no repositório público
 

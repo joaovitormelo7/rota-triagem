@@ -11,7 +11,8 @@ class TestPublicacao(unittest.TestCase):
                      "projetos/triagem/treino.csv", "tests/test_app.py"]:
             self.assertTrue(permitido(nome))
         for nome in [".env", "projetos/.env.py", "pessoal.md", "projetos/base.csv",
-                     "projetos/dados_privados/info.md", "automacao/publicar.py"]:
+                     "projetos/dados_privados/info.md", "automacao/publicar.py",
+                     "projetos/triagem/web/dist/assets/main.js", "package.json"]:
             self.assertFalse(permitido(nome))
 
     def test_rejeita_credencial(self):

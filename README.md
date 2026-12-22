@@ -1,52 +1,80 @@
-# Portfólio de inteligência artificial
+# Rota · Triagem de chamados com IA
 
-Experimentos em português com uma pergunta por projeto, uma referência para comparação e uma análise dos erros.
+**React · TypeScript · Node.js · API REST · PostgreSQL**
 
-## 01 · Para qual equipe vai este chamado?
+O Rota sugere uma equipe para cada chamado de suporte em português. Quem atende pode conferir os pesos do modelo, identificar as palavras reconhecidas e corrigir a sugestão antes de registrar a revisão. Todo o processamento acontece localmente.
 
-Um classificador de texto encaminha mensagens para **acesso**, **pagamento** ou **entrega**. Quando nenhuma palavra útil aparece no vocabulário de treino, o chamado vai para **revisão humana**.
+![Tela do Rota com um exemplo de cobrança duplicada e a sugestão de encaminhar para Pagamento](docs/triagem.png)
 
-Rode na raiz do repositório com Python 3.10 ou superior. O projeto usa apenas a biblioteca padrão.
+## Rodar o projeto
+
+Com Node.js 22.18 ou superior e npm, execute na raiz do repositório:
 
 ```bash
-python3 -m projetos.triagem "Recebi uma cobrança duplicada"
-# pagamento
-python3 -m projetos.triagem "Não consigo recuperar minha senha"
-# acesso
-python3 -m projetos.triagem
-python3 -m unittest discover -s tests -v
+npm ci
+npm run dev
 ```
 
-### Como o modelo aprende
+Abra o endereço local exibido pelo Vite. A interface e a API usam a mesma porta. A demonstração funciona em memória, sem banco externo nem chave de IA. Use apenas mensagens fictícias.
 
-O [Naive Bayes multinomial](projetos/triagem/modelo.py) conta as palavras de cada categoria nos [24 chamados fictícios de treino](projetos/triagem/treino.csv). Para cada mensagem nova, combina a frequência de cada classe com a probabilidade das palavras naquela classe. A suavização de Laplace evita zerar a pontuação quando um termo conhecido nunca apareceu em uma das classes.
+1. Na aba **Triagem**, escolha **Ambíguo**. As equipes Acesso e Entrega empatam e o chamado segue para revisão humana.
+2. Escolha **Entrega** e salve. O sistema registra a previsão e a categoria escolhida, sem armazenar a mensagem.
+3. Na aba **Avaliação**, alterne o filtro de palavras comuns e veja o que muda em cada caso de teste.
 
-### Primeira avaliação
+## Como funciona
 
-Os [12 chamados de teste](projetos/triagem/teste.csv) são separados do treino. Cada categoria tem quatro exemplos. Uma resposta que pede revisão conta como erro na acurácia.
+| Camada | Implementação |
+| --- | --- |
+| [Interface em React](projetos/triagem/web/main.tsx) | Formulário responsivo, estados de carregamento e erro, gráfico de pesos e comparação de previsões. |
+| [API REST em Node.js](projetos/triagem/api/rotas.ts) | Recebe JSON, valida a mensagem e calcula a sugestão no servidor. Integração local via [Vite](vite.config.ts). |
+| [Modelo em TypeScript](projetos/triagem/api/modelo.ts) | Naive Bayes multinomial com suavização de Laplace, soma de logaritmos e normalização dos pesos. |
+| [Revisões em PostgreSQL](projetos/triagem/api/feedback.ts) | Consultas parametrizadas, restrições de categoria e contagem de confirmações. As correções não retreinam o modelo automaticamente. |
 
-| Estratégia | Acertos | Acurácia |
-| --- | ---: | ---: |
-| Sempre escolher acesso, uma das classes empatadas no treino | 4 de 12 | 33,3% |
-| Naive Bayes | 10 de 12 | 83,3% |
+### Exemplo de integração
 
-“Meu usuário sumiu” foi para revisão humana. Já “Preciso alterar o endereço” foi para acesso. No treino, “alterar” só aparece junto de “senha”. O modelo conta palavras isoladas e perde o contexto. A amostra é pequena e fictícia, então o resultado serve para estudar o algoritmo e não estima o desempenho em atendimento real.
+Com o servidor na porta padrão, envie uma mensagem de até 500 caracteres.
 
-[Experimento 01 · Vale a pena remover palavras comuns?](estudos/01-palavras-comuns.md) — comparação reproduzível entre duas versões do modelo.
+```bash
+curl http://127.0.0.1:5173/api/triagem \
+  -H 'Content-Type: application/json' \
+  -d '{"texto":"Não consigo recuperar a senha"}'
+```
 
-**Próximo experimento** — comparar o modelo atual com uma versão que considera pares de palavras. Separar novas frases de validação para escolher a versão e reservar exemplos inéditos para a avaliação final.
+| Método e rota | Dados |
+| --- | --- |
+| `POST /api/triagem` | Recebe `texto` e retorna `destino`, `termos` e `ranking`. |
+| `POST /api/feedback` | Recebe `texto` e `equipe` (acesso, pagamento ou entrega). Recalcula a previsão e registra a revisão. |
+| `GET /api/feedback` | Retorna tipo de armazenamento, total de revisões e sugestões confirmadas. |
+| `GET /api/avaliacao?filtro=0` | Exibe os casos sem filtro. Use `filtro=1` para remover palavras comuns. |
 
-## Ideias para os próximos projetos
+### Persistência opcional
 
-| Projeto | O que praticar | Como demonstrar o resultado |
-| --- | --- | --- |
-| Labirinto interativo | Busca em largura e A* com distância de Manhattan | Mostrar os caminhos lado a lado e comparar quantos nós foram expandidos em 20 mapas iguais para os dois algoritmos. |
-| Recomendador de jogos | Vetores de características e similaridade do cosseno | Criar uma tela em React com três sugestões e explicar quais atributos pesaram em cada escolha. |
-| Busca em anotações | TF-IDF, embeddings e recuperação de informação | Fazer 20 perguntas e medir em quantas o trecho esperado aparece entre os três primeiros. |
-| Assistente de estudos com fontes | Recuperação de trechos e geração de respostas (RAG) | Citar arquivo e trecho de apoio, incluindo perguntas que as notas não respondem. Medir respostas sem evidência. |
+Para manter as revisões entre execuções, defina a variável de ambiente `ROTA_DATABASE_URL` com a URL de conexão de um PostgreSQL de desenvolvimento antes de iniciar o servidor. A aplicação cria a tabela `rota_feedback` se necessário. O usuário do banco precisa de permissão para criá-la. Sem a variável, os contadores voltam a zero ao reiniciar.
 
-## Como registrar cada experimento
+## Avaliação do modelo
 
-Em `estudos/`, anote a hipótese, a mudança, o resultado antes e depois e um erro que continua acontecendo. Inclua o comando para repetir a avaliação. Use apenas exemplos que possam ser publicados.
+O [treino](projetos/triagem/treino.csv) usa 24 chamados fictícios. Os [12 casos de teste](projetos/triagem/teste.csv) têm quatro exemplos por categoria. Pedidos de revisão contam como casos sem acerto.
 
-A [rotina de publicação](automacao/README.md) executa os testes antes de enviar alterações ao GitHub.
+| Estratégia | Acertos | Revisões | Encaminhamentos incorretos |
+| --- | ---: | ---: | ---: |
+| Sempre sugerir Acesso | 4/12 | 0 | 8 |
+| Naive Bayes com filtro | 10/12 | 2 | 0 |
+| Naive Bayes sem filtro | 11/12 | 0 | 1 |
+
+A versão com filtro envia “Meu usuário sumiu” para revisão. Sem o filtro, o modelo escolhe Entrega por causa de uma única palavra, “meu”. O resultado ilustra o custo de errar um encaminhamento. A amostra é pequena e fictícia, e os pesos exibidos não são estimativas calibradas de acerto.
+
+[Ver análise dos erros e exercício de extensão](estudos/01-palavras-comuns.md)
+
+## Testes e publicação
+
+- `npm run avaliar` reproduz as duas versões no terminal.
+- `npm run check` executa os testes do modelo, da API e do SQL com PGlite, verifica os tipos e compila a interface.
+- `npm run preview` serve a compilação com a API local. Hospedar somente a pasta `dist` deixa as rotas da API indisponíveis.
+
+A [automação local](automacao/README.md) usa Python para coordenar o Git e as verificações diárias. A aplicação e o modelo são escritos em TypeScript.
+
+## Próximos experimentos
+
+- **React e PostgreSQL** — montar uma matriz de confusão a partir das revisões e identificar os pares de equipes mais confundidos.
+- **Java e Spring Boot** — consumir a API de triagem em um serviço de ordens de manutenção e medir a quantidade de encaminhamentos que exigem correção.
+- **Mendix** — integrar a rota de classificação a um microflow e abrir uma tarefa de revisão quando as equipes empatarem.

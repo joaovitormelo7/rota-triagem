@@ -6,8 +6,10 @@
 
 | Versão | Palavras distintas no treino | Acertos | Pedidos de revisão |
 | --- | ---: | ---: | ---: |
-| Com filtro | 56 | 10 de 12 | 1 |
+| Com filtro | 56 | 10 de 12 | 2 |
 | Sem filtro | 74 | 11 de 12 | 0 |
+
+Com o filtro, “Preciso alterar o endereço” gerou um empate entre Acesso e Entrega. A aplicação envia empates para revisão humana.
 
 Sem o filtro, o modelo acertou “Preciso alterar o endereço”. Em compensação, passou a encaminhar “Meu usuário sumiu” para entrega. A única palavra dessa frase que aparece no treino é “meu”. O modelo ganhou um acerto, mas também substituiu uma revisão humana por um encaminhamento incorreto.
 
@@ -16,17 +18,7 @@ Sem o filtro, o modelo acertou “Preciso alterar o endereço”. Em compensaç�
 ## Reproduzir na raiz do projeto
 
 ```bash
-python3 - <<'PY'
-from projetos.triagem.__main__ import Classificador, carregar, avaliar
-from projetos.triagem.modelo import IGNORAR
-
-for modo in ("com filtro", "sem filtro"):
-    if modo == "sem filtro":
-        IGNORAR.clear()  # Altera o filtro só neste processo.
-    modelo = Classificador(carregar("treino.csv"))
-    print(modo, len(modelo.vocabulario))
-    avaliar(modelo, carregar("teste.csv"))
-PY
+npm run avaliar
 ```
 
 ## Exercício
