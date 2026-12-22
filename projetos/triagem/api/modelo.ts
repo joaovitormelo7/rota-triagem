@@ -13,7 +13,6 @@ export function palavras(texto: string, filtrar = true) {
   return termos.filter((p) => !filtrar || !comuns.has(p))
 }
 
-// Naive Bayes multinomial. Cada equipe aprende uma distribuição de palavras.
 export function treinar(exemplos: Exemplo[], filtrar = true) {
   const vocabulario = new Set<string>()
   const classes = equipes.map((equipe) => {
@@ -33,7 +32,6 @@ export function treinar(exemplos: Exemplo[], filtrar = true) {
     const termos = palavras(texto, filtrar).filter((p) => vocabulario.has(p))
     if (!termos.length) return { destino: 'revisão humana', termos: [], ranking: [] }
 
-    // Suavização de Laplace e soma em escala logarítmica.
     const scores = classes
       .map(({ equipe, prior, contagem, total }) => {
         const score = termos.reduce(
@@ -47,8 +45,8 @@ export function treinar(exemplos: Exemplo[], filtrar = true) {
     const pesos = scores.map((c) => Math.exp(c.score - scores[0].score))
     const soma = pesos.reduce((a, b) => a + b, 0)
     const ranking = scores.map((c, i) => ({ equipe: c.equipe, peso: pesos[i] / soma }))
-    // Empates numéricos não devem depender da ordem das equipes.
-    const destino = ranking[0].peso - ranking[1].peso < 1e-10 ? 'revisão humana' : ranking[0].equipe
+    const empate = ranking[0].peso - ranking[1].peso < 1e-10
+    const destino = empate ? 'revisão humana' : ranking[0].equipe
     return { destino, termos: [...new Set(termos)], ranking }
   }
   return { prever, vocabulario: vocabulario.size }

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 190 124" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="body" x1=".05" y1="0" x2=".72" y2="1"><stop stop-color="#94c4ff"/><stop offset=".55" stop-color="#477aff"/><stop offset="1" stop-color="#2441d5"/></linearGradient>
+    <linearGradient id="loop"><stop stop-color="#acccff"/><stop offset=".5" stop-color="#fcffff"/><stop offset="1" stop-color="#92b4ff"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-60%" width="200%" height="220%"><feDropShadow dx="2" dy="7" stdDeviation="6" flood-color="#284eca" flood-opacity=".25"/></filter>
+  </defs>
+  <g filter="url(#shadow)" transform="rotate(-12 95 62)">
+    <path d="M72 58V39a23 23 0 0 1 46 0v19" fill="none" stroke="#779ef5" stroke-width="15"/>
+    <path d="M72 56V37a23 23 0 0 1 46 0v19" fill="none" stroke="url(#loop)" stroke-width="12"/>
+    <rect x="54" y="49" width="82" height="58" rx="14" fill="#243fcb"/>
+    <rect x="54" y="46" width="82" height="58" rx="14" fill="url(#body)" stroke="#a3caff"/>
+    <path d="M93 46Q77 57 70 104h-2q-14 0-14-14V60q0-14 14-14Z" fill="#fff" opacity=".13"/>
+    <path d="M91 76a9 9 0 1 1 8 0l2 11q0 3-3 3h-6q-3 0-3-3Z" fill="#eaf4ff"/>
+  </g>
+</svg>

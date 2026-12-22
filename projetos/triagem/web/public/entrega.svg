@@ -1,0 +1,16 @@
+<svg viewBox="0 0 190 124" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="top" x2=".85" y2="1"><stop stop-color="#e0f4ff"/><stop offset="1" stop-color="#7cafff"/></linearGradient>
+    <linearGradient id="side" x2=".65" y2="1"><stop stop-color="#5386ff"/><stop offset="1" stop-color="#2444d1"/></linearGradient>
+    <linearGradient id="front" x2=".3" y2="1"><stop stop-color="#96c7ff"/><stop offset="1" stop-color="#4476f4"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dy="6" stdDeviation="6" flood-color="#2947e1" flood-opacity=".23"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linejoin="round" stroke-width="4">
+    <path d="M95 10 146 32 95 55 44 32Z" fill="url(#top)" stroke="#a7d2ff"/>
+    <path d="M44 32 95 55v55L44 86Z" fill="url(#front)" stroke="#6097ff"/>
+    <path d="M95 55 146 32v54l-51 24Z" fill="url(#side)" stroke="#395ded"/>
+    <path d="m116 18 13 6-51 23v19l-13-6V41Z" fill="#f5fbff" opacity=".9"/>
+    <path d="M108 72l26-12v18l-26 12Z" fill="#e1efff"/>
+    <path d="M113 74v8m4-10v8m4-10v8m6-11v8m3-9v8" stroke="#688aff" stroke-width="2"/>
+  </g>
+</svg>
